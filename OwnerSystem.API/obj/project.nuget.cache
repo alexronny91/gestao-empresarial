@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "dgSpecHash": "s7tk3hkebpY=",
+  "success": true,
+  "projectFilePath": "C:\\Workspace\\PDI-Rafael\\gestao-empresarial\\OwnerSystem.API\\OwnerSystem.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\artr_\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.5\\microsoft.aspnetcore.openapi.9.0.5.nupkg.sha512",
+    "C:\\Users\\artr_\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Ocorreu um erro ao obter os dados de vulnerabilidade do pacote: Não é possível carregar o índice de serviço para a origem https://api.nuget.org/v3/index.json.",
+      "projectPath": "C:\\Workspace\\PDI-Rafael\\gestao-empresarial\\OwnerSystem.API\\OwnerSystem.API.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Workspace\\PDI-Rafael\\gestao-empresarial\\OwnerSystem.API\\OwnerSystem.API.csproj",
+      "targetGraphs": []
+    }
+  ]
+}
