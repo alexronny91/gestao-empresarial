@@ -12,6 +12,7 @@ builder.Services.AddDbContext<OwnerDbContext>(options =>
 builder.Services.AddScoped<IFactoryRepository, FactoryRepository>();
 
 builder.Services.AddScoped<FactoryRegisterUseCase>();
+builder.Services.AddScoped<FactoryGetAllUseCase>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using OwnerSystem.Application.DTOs;
 using OwnerSystem.Application.UseCases;
-using OwnerSystem.Domain.Repositories;
 
 namespace OwnerSystem.API.Controllers
 {
@@ -14,28 +13,28 @@ namespace OwnerSystem.API.Controllers
     public class FactoriesController : ControllerBase
     {
         private readonly FactoryRegisterUseCase _factoryRegisterUseCase;
-        private readonly IFactoryRepository _factoryRepository;
+        private readonly FactoryGetAllUseCase _factoryGetAllUseCase;
 
         public FactoriesController(
             FactoryRegisterUseCase factoryRegisterUseCase,
-            IFactoryRepository factoryRepository)
+            FactoryGetAllUseCase factoryGetAllUseCase)
         {
             _factoryRegisterUseCase = factoryRegisterUseCase;
-            _factoryRepository = factoryRepository;
+            _factoryGetAllUseCase = factoryGetAllUseCase;
         }
 
         [HttpPost]
         public async Task<IActionResult> RegisterFactory([FromBody] FactoryRegisterInput input)
         {
-            var idGerado = await _factoryRegisterUseCase.ExecuteAsync(input);
+            var generatedId = await _factoryRegisterUseCase.ExecuteAsync(input);
 
-            return CreatedAtAction(nameof(Consult), new { id = idGerado }, new { Id = idGerado });
+            return CreatedAtAction(nameof(Consult), new { id = generatedId }, new { Id = generatedId });
         }
 
         [HttpGet]
         public async Task<IActionResult> Consult()
         {
-            var factories = await _factoryRepository.GetAllAsync();
+            var factories = await _factoryGetAllUseCase.ExecuteAsync();
             return Ok(factories);
         }
     }
